@@ -28,3 +28,25 @@ jobs:
         run: bash -n scripts/probar-web.sh
       - name: Prueba HTTP
         run: bash scripts/probar-web.sh
+
+  empaquetar:
+    needs: validar
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Crear paquete e integridad
+        run: |
+          mkdir dist
+          tar -czf dist/portal.tar.gz site nginx scripts
+          cd dist
+          sha256sum portal.tar.gz > portal.tar.gz.sha256
+      - name: Publicar artefacto
+        uses: actions/upload-artifact@v6
+        with:
+          name: portal-asir
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
