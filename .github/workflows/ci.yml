@@ -16,3 +16,24 @@ jobs:
           echo "Evento: $GITHUB_EVENT_NAME"
           echo "Rama: $GITHUB_REF"
           echo "Commit: $GITHUB_SHA"
+      - name: Fallo intencionado
+        run: exit 1
+      - name: posterior
+        run: echo "He llegado al final"name: Primer workflow
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  explorar:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Identificar el runner
+        run: |
+          hostname
+          cat /etc/os-release
+          pwd
+      - name: Mostrar contexto
+        run: |
+          echo "Evento: $GITHUB_EVENT_NAME"
+          echo "Rama: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
