@@ -10,4 +10,4 @@ trap 'docker rm -f "$cid" >/dev/null' EXIT
 curl -fsS --retry 5 --retry-connrefused \
   http://127.0.0.1:8080/ -o respuesta.html
 grep -q 'Portal ASIR operativo' respuesta.html
-echo "Servicio HTTP operativo
+echo "Servicio HTTP operativo"
