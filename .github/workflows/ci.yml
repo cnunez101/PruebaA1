@@ -50,3 +50,25 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  desplegar-prueba:
+    needs: empaquetar
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Descargar paquete
+        uses: actions/download-artifact@v7
+        with:
+          name: portal-asir
+          path: dist
+      - name: Verificar integridad y extraer
+        run: |
+          cd dist
+          sha256sum -c portal.tar.gz.sha256
+          mkdir prueba
+          tar -xzf portal.tar.gz -C prueba
+      - name: Desplegar y comprobar HTTP
+        working-directory: dist/prueba
+        run: bash scripts/probar-web.sh
+
